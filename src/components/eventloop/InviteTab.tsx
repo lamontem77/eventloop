@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react'
 import { Search, Filter, UserPlus, AlertTriangle, ChevronDown, Send, Mail, Users, TrendingUp, Target, Info } from 'lucide-react'
 import { channelRsvpRates } from '../../data/eventloop'
-import type { Prospect, ProspectSource, InviteChannel } from '../../data/eventloop'
+import type { Prospect } from '../../data/eventloop'
 import { useEventLoopStore } from '../../store/eventloopStore'
 import { ProspectDiscovery } from './ProspectDiscovery'
 
@@ -89,7 +89,6 @@ export function InviteTab({ eventId }: Props) {
   const sent = prospects.filter((p) => p.inviteStatus !== 'Not Sent').length
   const rsvpYes = prospects.filter((p) => p.rsvp === 'Yes').length
   const rsvpNo = prospects.filter((p) => p.rsvp === 'No').length
-  const rsvpPending = prospects.filter((p) => p.rsvp === 'Pending').length
 
   // Forecast: weighted avg RSVP by channel
   const forecastAttend = Math.round(rsvpYes * 0.9)
